@@ -2,9 +2,9 @@
   <q-layout view="lHh Lpr lFf">
     <q-header elevated>
       <q-toolbar>
-        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
+        <q-btn flat dense round icon="las la-bars" aria-label="Menu" @click="toggleLeftDrawer" />
 
-        <q-toolbar-title> Quasar App </q-toolbar-title>
+        <q-toolbar-title> My Point.click </q-toolbar-title>
 
         <div>Quasar v{{ $q.version }}</div>
       </q-toolbar>
@@ -14,7 +14,12 @@
       <q-list>
         <q-item-label header> Essential Links </q-item-label>
 
-        <EssentialLink v-for="link in linksList" :key="link.title" v-bind="link" />
+        <EssentialLink
+          v-for="link in linksList"
+          :key="link.title"
+          v-bind="link"
+          @click="leftDrawerOpen = false"
+        />
       </q-list>
     </q-drawer>
 
@@ -30,46 +35,46 @@ import EssentialLink from 'components/EssentialLink.vue'
 
 const linksList = [
   {
-    title: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev',
+    title: 'Inicio',
+    caption: 'Ir al inicio',
+    icon: 'las la-home',
+    link: 'inicio',
   },
   {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework',
+    title: 'Portafolio',
+    caption: 'Ver trabajos con exito!',
+    icon: 'las la-briefcase',
+    link: 'portafolio',
   },
   {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev',
+    title: 'Contactanos',
+    caption: 'Envianos un mensaje al WhatsApp',
+    icon: 'las la-envelope',
+    link: 'contacto',
   },
   {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev',
+    title: 'Blog',
+    caption: 'Enterate de las ultimas noticias en el ambito de la tecnologia',
+    icon: 'las la-blog',
+    link: 'blog',
   },
   {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev',
+    title: 'Nosotros',
+    caption: 'Conoce mas sobre nosotros',
+    icon: 'las la-users',
+    link: 'nosotros',
   },
   {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev',
+    title: 'Servicios',
+    caption: 'Si lo imaginas, nosotros lo creamos! Tu imaginación es el límite',
+    icon: 'las la-tools',
+    link: 'servicios',
   },
   {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev',
+    title: 'Linkedin',
+    caption: 'Conectemos en linkedin',
+    icon: 'lab la-linkedin',
+    link: 'https://www.linkedin.com/company/my-point-click/',
   },
 ]
 
